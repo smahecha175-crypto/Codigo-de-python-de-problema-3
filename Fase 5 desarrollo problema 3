@@ -1,0 +1,88 @@
+# ============================================================
+# Universidad Nacional Abierta y a Distancia - UNAD
+# Curso: Fundamentos de Programación - Código: 213022
+# Fase 5 - Evaluación Final POA
+# Problema 3: Auditoría de Inventario
+# ============================================================
+
+def calcular_pedido(stock_actual, stock_minimo):
+    if stock_actual < stock_minimo:
+        return stock_minimo - stock_actual
+    else:
+        return 0
+
+def main():
+    print("=" * 55)
+    print("       AUDITORÍA DE INVENTARIO - UNAD")
+    print("=" * 55)
+
+    while True:
+        try:
+            n = int(input("\n¿Cuántos artículos desea registrar? (mínimo 5): "))
+            if n >= 5:
+                break
+            else:
+                print("⚠  Debe ingresar al menos 5 artículos.")
+        except ValueError:
+            print("⚠  Por favor ingrese un número válido.")
+
+    inventario = []
+    print("\n--- Ingrese los datos de cada artículo ---")
+
+    for i in range(n):
+        print(f"\nArtículo {i + 1}:")
+        codigo = input("  Código del artículo : ")
+        nombre = input("  Nombre del artículo : ")
+
+        while True:
+            try:
+                stock_actual = int(input("  Stock actual        : "))
+                break
+            except ValueError:
+                print("  ⚠  Ingrese un número válido.")
+
+        while True:
+            try:
+                stock_minimo = int(input("  Stock mínimo requerido: "))
+                break
+            except ValueError:
+                print("  ⚠  Ingrese un número válido.")
+
+        inventario.append([codigo, nombre, stock_actual, stock_minimo])
+
+    print("\n" + "=" * 55)
+    print("         LISTA DE PEDIDOS - RESULTADO")
+    print("=" * 55)
+    print(f"{'Código':<8} {'Nombre':<20} {'Stock':>6} {'Mínimo':>7} {'A Pedir':>8}")
+    print("-" * 55)
+
+    hay_pedidos = False
+
+    for articulo in inventario:
+        codigo       = articulo[0]
+        nombre       = articulo[1]
+        stock_actual = articulo[2]
+        stock_minimo = articulo[3]
+
+        cantidad_pedir = calcular_pedido(stock_actual, stock_minimo)
+
+        if cantidad_pedir > 0:
+            estado = f"PEDIR: {cantidad_pedir}"
+            hay_pedidos = True
+        else:
+            estado = "OK"
+
+        print(f"{codigo:<8} {nombre:<20} {stock_actual:>6} {stock_minimo:>7} {estado:>8}")
+
+    print("-" * 55)
+
+    if hay_pedidos:
+        print("\n⚠  Hay artículos que necesitan reabastecimiento.")
+    else:
+        print("\n✓  Todos los artículos tienen stock suficiente.")
+
+    print("=" * 55)
+
+if __name__ == "__main__":
+    main()
+    input("\nPresiona ENTER para cerrar...")
